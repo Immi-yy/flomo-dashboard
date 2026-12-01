@@ -1,0 +1,12 @@
+services:
+  flomo-dashboard:
+    build: .
+    container_name: flomo-dashboard
+    ports:
+      - "8770:8770"
+    volumes:
+      - flomo-data:/data
+    restart: unless-stopped
+
+volumes:
+  flomo-data:

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>flomo · 笔记分析看板</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d95f3b'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Georgia' fill='%23fff8f2' text-anchor='middle'%3Efl%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">fl</span>
+      <span class="brand-text">笔记分析<em>看板</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#overview" class="active">概览</a>
+      <a href="#rhythm">节奏</a>
+      <a href="#emotion">情绪</a>
+      <a href="#tags">标签</a>
+      <a href="#topics">主题</a>
+      <a href="#quality">质量</a>
+      <a href="#insight">洞察</a>
+    </nav>
+    <div class="top-actions">
+      <span class="badge" id="modeBadge">—</span>
+      <button class="btn" id="importBtn">导入数据</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 概览 -->
+  <section id="overview" class="section hero-section">
+    <div class="hero">
+      <div class="hero-left">
+        <p class="eyebrow">YOUR NOTES, READ BACK</p>
+        <h1 class="hero-title">你写下的，<br />正在回答你是谁。</h1>
+        <p class="narrative" id="narrative">正在读取笔记……</p>
+        <div class="hero-meta">
+          <span id="rangeText">—</span>
+          <i></i>
+          <span id="updatedText">—</span>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </section>
+
+  <!-- 记录节奏 -->
+  <section id="rhythm" class="section">
+    <div class="section-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>记录节奏</h2>
+        <p>什么时候写、写得多密，比写了多少更能说明状态。</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card span-8">
+        <div class="card-head"><h3>每月的记录量</h3><span class="hint">柱：条数 / 线：平均字数</span></div>
+        <div class="chart" id="chartMonthly"></div>
+      </article>
+      <article class="card span-4">
+        <div class="card-head"><h3>记录时段</h3><span class="hint">24 小时</span></div>
+        <div class="chart" id="chartHourly"></div>
+      </article>
+      <article class="card span-12">
+        <div class="card-head"><h3>年历热力图</h3><span class="hint">颜色越深，当天记录越多</span></div>
+        <div class="chart calendar-chart" id="chartCalendar"></div>
+      </article>
+      <article class="card span-6">
+        <div class="card-head"><h3>一周之中</h3><span class="hint">工作日 vs 周末</span></div>
+        <div class="chart short" id="chartWeekday"></div>
+      </article>
+      <article class="card span-6">
+        <div class="card-head"><h3>记录来源</h3><span class="hint">你在哪里随手记</span></div>
+        <div class="chart short" id="chartSource"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 情绪 -->
+  <section id="emotion" class="section">
+    <div class="section-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>情绪曲线</h2>
+        <p>情绪不是结论，是天气。看长期走势，别被单条困住。</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card span-8">
+        <div class="card-head"><h3>月度情绪指数</h3><span class="hint">−100 负面 · +100 正向</span></div>
+        <div class="chart" id="chartEmotion"></div>
+      </article>
+      <article class="card span-4">
+        <div class="card-head"><h3>最近一个月</h3><span class="hint">有情绪信号的笔记</span></div>
+        <div class="emotion-now" id="emotionNow"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 标签 -->
+  <section id="tags" class="section">
+    <div class="section-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>标签体系</h2>
+        <p>标签是你给自己划的领地，看它集中还是散乱。</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card span-5">
+        <div class="card-head"><h3>常用标签</h3><span class="hint" id="tagTotalHint">—</span></div>
+        <div class="chart tall" id="chartTags"></div>
+      </article>
+      <article class="card span-7">
+        <div class="card-head"><h3>标签层级</h3><span class="hint">按记录数取 Top 40</span></div>
+        <div class="chart tall" id="chartTreemap"></div>
+      </article>
+      <article class="card span-7">
+        <div class="card-head"><h3>标签热度变化</h3><span class="hint">近 18 个月 · Top 6</span></div>
+        <div class="chart" id="chartTagGrowth"></div>
+      </article>
+      <article class="card span-5">
+        <div class="card-head"><h3>沉睡标签</h3><span class="hint">超过 180 天未使用</span></div>
+        <ul class="dormant-list" id="dormantList"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 主题 -->
+  <section id="topics" class="section">
+    <div class="section-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>内容主题</h2>
+        <p>高频词是念头的形状，趋势是它移动的方向。</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card span-6">
+        <div class="card-head"><h3>词云</h3><span class="hint">按出现笔记数加权</span></div>
+        <div class="chart tall" id="chartCloud"></div>
+      </article>
+      <article class="card span-6">
+        <div class="card-head"><h3>关键词趋势</h3><span class="hint">每月出现的笔记数</span></div>
+        <div class="chart keyword-chart" id="chartKeywordTrend"></div>
+        <div class="fresh" id="freshWords"></div>
+      </article>
+      <article class="card span-12">
+        <div class="card-head"><h3>你的几条主线</h3><span class="hint">按一级标签归并</span></div>
+        <div class="topic-cards" id="topicCards"></div>
+      </article>
+      <article class="card span-12">
+        <div class="card-head"><h3>每月关注重点</h3><span class="hint">当月相对突出的关键词 · 近 18 个月</span></div>
+        <div class="chart monthkw-chart" id="chartMonthKw"></div>
+        <div class="monthkw" id="monthkwRecent"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 质量 -->
+  <section id="quality" class="section">
+    <div class="section-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>笔记质量</h2>
+        <p>碎片与长文的比例，决定这些笔记能不能沉淀出东西。</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card span-5">
+        <div class="card-head"><h3>长度分布</h3><span class="hint" id="shortHint">—</span></div>
+        <div class="chart" id="chartLength"></div>
+      </article>
+      <article class="card span-7">
+        <div class="card-head"><h3>平均长度变化</h3><span class="hint">每月平均字数</span></div>
+        <div class="chart" id="chartAvgLen"></div>
+      </article>
+      <article class="card span-12">
+        <div class="card-head"><h3>写得最长的几篇</h3><span class="hint">值得回来整理成文章</span></div>
+        <div class="long-list" id="longList"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 洞察 -->
+  <section id="insight" class="section">
+    <div class="section-head">
+      <span class="sec-no">06</span>
+      <div>
+        <h2>自动洞察</h2>
+        <p>把统计结论翻译成能读的话，每周看一次就够。</p>
+      </div>
+    </div>
+    <div class="insight-grid" id="insightCards"></div>
+  </section>
+
+  <footer class="footer">
+    <p>数据只保存在这台电脑上（<code>data/flomo.sqlite</code>），不会上传到任何地方。</p>
+    <p>看板由 <strong>flomo-dashboard</strong> 生成 · <span id="footTime">—</span></p>
+  </footer>
+</main>
+
+<!-- 导入弹窗 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>导入 flomo 数据</h3>
+      <button class="icon-btn" id="closeModal" aria-label="关闭">×</button>
+    </div>
+    <p class="modal-desc">
+      打开 flomo（网页或客户端）→ 设置 → 账号详情 → 拉到底部点「导出」，
+      会得到一个 zip；也可以直接把导出的 HTML 拖进来。<br/>如果包超过 200MB（图片、录音较多），先解压，把里面的 <code>.html</code> 拖进来即可。
+    </p>
+    <label class="drop" id="drop">
+      <input type="file" id="fileInput" accept=".zip,.html,.htm,.json" hidden />
+      <span class="drop-icon">↥</span>
+      <strong>拖拽文件到这里，或点击选择</strong>
+      <span class="drop-sub">支持 .zip / .html，数据量大的话解析需要几秒</span>
+    </label>
+    <div class="progress" id="progress" hidden>
+      <div class="bar"><i id="barFill"></i></div>
+      <span id="progressText">上传中…</span>
+    </div>
+    <p class="modal-result" id="modalResult" hidden></p>
+    <div class="modal-foot">
+      <button class="btn ghost" id="demoBtn">先看看样例数据</button>
+      <span class="privacy">仅本地解析，不上传云端</span>
+    </div>
+  </div>
+</div>
+
+<!-- 空状态 -->
+<div class="empty" id="emptyState" hidden>
+  <div class="empty-card">
+    <h2>还没有数据</h2>
+    <p>导入你的 flomo 导出文件，或者先看一眼样例长什么样。</p>
+    <div class="empty-actions">
+      <button class="btn" id="emptyImport">导入导出文件</button>
+      <button class="btn ghost" id="emptyDemo">载入样例数据</button>
+    </div>
+  </div>
+</div>
+
+<button class="walk-btn" id="walkBtn" title="随机抽一条旧笔记">🎲 随机漫步</button>
+
+<div class="walk-modal" id="walkModal" hidden>
+  <div class="walk-card">
+    <div class="walk-head">
+      <span class="walk-date" id="walkDate"></span>
+      <button class="icon-btn" id="walkClose" aria-label="关闭">×</button>
+    </div>
+    <div class="walk-tags" id="walkTags"></div>
+    <div class="walk-content" id="walkContent"></div>
+    <div class="walk-foot">
+      <span class="walk-chars" id="walkChars"></span>
+      <button class="btn ghost" id="walkAgain">再抽一条</button>
+    </div>
+  </div>
+</div>
+
+<script src="/vendor/echarts.min.js"></script>
+<script src="/vendor/echarts-wordcloud.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

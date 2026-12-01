@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python syntax
+        run: python -m py_compile app.py core/*.py
+      - name: Frontend syntax
+        run: node --check web/app.js
+      - name: Demo pipeline
+        run: |
+          python3 app.py demo
+          python3 app.py build

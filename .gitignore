@@ -1,0 +1,19 @@
+# 你的笔记数据（绝不要提交）
+data/
+*.sqlite
+*.sqlite-journal
+dashboard.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 静态导出（如果以后加）
+dist/
